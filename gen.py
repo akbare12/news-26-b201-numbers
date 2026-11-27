@@ -89,11 +89,11 @@ STRIP = [
 
 UTC = [
     ("07:45", "Bangkok blast"),
-    ("08:04", "Norse halts flights"),
+    ("07:50", "Norse halts flights"),
     ("09:30", "ONS: UK migration"),
-    ("11:36", "CNN: Kushner on Putin"),
     ("13:30", "NBC: 2025 parade airs"),
     ("15:00", "NYC wind warning"),
+    ("16:00", "Spain explainer"),
 ]
 
 REGIONS = [
@@ -187,12 +187,12 @@ ALSO = [
     (22, "Ukraine: N. Korea halts missile shipments to Russia", "R", "Reuters", "ASIA"),
     (23, "Kushner calls Putin a 'grandmaster of politics'", "R", "CNN", "NORTH AMERICA"),
     (24, "Trump says he urged Putin to halt strikes on Europe", "R", "USA Today", "NORTH AMERICA"),
-    (25, "Gold $3,572/oz, down 8% in a month", "R", "Reuters", "GLOBAL"),
+    (25, "Gold falls to $3,572/oz, down 0.2% on Thursday", "C", "Reuters", "GLOBAL"),
     (26, "Philadelphia Thanksgiving parade cancelled", "R", "AP", "NORTH AMERICA"),
     (27, "OPEC+ to meet 29 Nov on 2027 output", "R", "Reuters", "MIDDLE EAST"),
     (28, "Macy's balloons inflated Wed, deflated again", "R", "AP", "NORTH AMERICA"),
     (29, "Wall St shut; S&P futures +0.5%", "R", "Reuters", "NORTH AMERICA"),
-    (30, "NYC mayor Mamdani to miss Saturday parade", "R", "AP", "NORTH AMERICA"),
+    (30, "NYC mayor Mamdani to miss Saturday parade · 25 Nov", "R", "AP", "NORTH AMERICA"),
     (31, "Eisenkot secures first Israel coalition deal - 25 Nov", "R", "Reuters", "MIDDLE EAST"),
     (32, "Merz warns Russia's ambitions go beyond Ukraine - 25 Nov", "R", "Reuters", "EUROPE"),
     (33, "Poundland enters administration; 11,000 jobs at risk - 25 Nov", "CL", "Reuters", "EUROPE"),
@@ -418,11 +418,23 @@ CONTINENTS = [
     [(113, -22), (114, -30), (118, -35), (124, -33), (132, -32), (138, -35),
      (145, -38), (150, -37), (153, -27), (150, -23), (146, -19), (142, -11),
      (135, -15), (130, -13), (122, -17), (113, -22)],
-    [(-5, 50), (-3, 53), (-5, 56), (-2, 58), (0, 53), (-1, 51)],
+    [(-5, 50), (-3, 53), (-5, 56), (-2, 58), (1.5, 52.8), (1.4, 51.2)],
     [(130, 31), (133, 34), (137, 35), (140, 38), (142, 42), (144, 44),
      (141, 45), (138, 38), (134, 34), (131, 32)],
     [(109, 0), (114, -2), (117, -4), (114, -8), (108, -6), (105, -2)],
     [(95, 5), (98, 8), (100, 7), (101, 3), (103, 1), (100, -2), (96, -2)],
+    # Java (pin 6 Bogor 106.8,-6.6 must sit on drawn land)
+    [(105.2, -6.0), (107.0, -6.0), (109.0, -6.6), (111.0, -7.0),
+     (113.0, -7.6), (114.5, -8.2), (114.5, -8.8), (112.0, -8.5),
+     (109.0, -7.9), (106.5, -7.7), (105.2, -6.9)],
+    # Eastern Europe / Ukraine (pin 5 Kyiv 30.5,50.5 must sit on drawn land)
+    [(20, 52), (28, 54), (32, 52), (38, 55), (40, 50), (36, 47),
+     (30, 46), (24, 48), (20, 50)],
+    # Fiji (pin 13 Suva 178.4,-18.1 must sit on VISIBLE drawn land:
+    # island drawn exaggerated, as with the UK blob, so it clearly
+    # peeks out around the 18px pin instead of hiding under it)
+    [(172.0, -16.0), (178.0, -15.0), (186.0, -16.5), (185.0, -19.5),
+     (179.0, -20.0), (173.0, -18.5)],
 ]
 
 
@@ -517,8 +529,8 @@ def run_asserts(d):
     assert len(DATECHECK) == 7
     assert all(("25 Nov" in s or "24 Nov" in s) for s in DATECHECK)
     dated = [(n, b) for n, t, b, s, r in ALSO if "25 Nov" in t]
-    assert [n for n, _ in dated] == [31, 32, 33, 34, 35, 36, 37], dated
-    assert {n: b for n, b in dated} == {31: "R", 32: "R", 33: "CL", 34: "CL",
+    assert [n for n, _ in dated] == [30, 31, 32, 33, 34, 35, 36, 37], dated
+    assert {n: b for n, b in dated} == {30: "R", 31: "R", 32: "R", 33: "CL", 34: "CL",
                                         35: "CL", 36: "R", 37: "CL"}
     for c in CARDS:
         assert "25 Nov" not in c["head"] + c["deck"]
